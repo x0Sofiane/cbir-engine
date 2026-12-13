@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Aucune dépendance à installer : bibliothèque standard uniquement.
+      - name: Tests unitaires
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test CLI (dataset + index + requête + benchmark)
+        run: |
+          python -m cbir generate-dataset --output dataset --per-class 5 --size 48
+          python -m cbir index --input dataset --output index.json
+          python -m cbir query --index index.json --id red_circles/red_circles_000.ppm --k 5
+          python -m cbir benchmark --dataset dataset

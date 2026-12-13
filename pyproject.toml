@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbir-engine"
+version = "1.0.0"
+description = "Moteur de recherche d'images par le contenu (CBIR) — descripteurs classiques, bibliothèque standard Python uniquement"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sofiane" }]
+keywords = ["cbir", "image-retrieval", "computer-vision", "lbp", "glcm"]
+dependencies = []
+
+[project.scripts]
+cbir = "cbir.cli:main"
+
+[tool.setuptools]
+packages = ["cbir"]

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Données générées localement (régénérables via `python -m cbir generate-dataset`)
+dataset/
+index.json
+benchmark.json
+*.ppm
+*.pgm
+*.png
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
